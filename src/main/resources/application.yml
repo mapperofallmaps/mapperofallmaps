@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: agent-interaction-api
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: agent-interaction-api
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+app:
+  kafka:
+    topics:
+      agent-updates: ${AGENT_UPDATES_TOPIC:agent-updates}
+      interaction-updates: ${INTERACTION_UPDATES_TOPIC:interaction-updates}
+
+server:
+  port: 8080
