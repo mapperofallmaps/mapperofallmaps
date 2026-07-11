@@ -1,5 +1,6 @@
 package com.mapperofallmaps.agentinteractions.exception;
 
+import com.mapperofallmaps.agentinteractions.osrs.HiscoresUnavailableException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -44,5 +45,11 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiError> handleIllegalArgument(IllegalArgumentException ex) {
         return ResponseEntity.badRequest()
                 .body(new ApiError(HttpStatus.BAD_REQUEST.value(), "Bad Request", ex.getMessage()));
+    }
+
+    @ExceptionHandler(HiscoresUnavailableException.class)
+    public ResponseEntity<ApiError> handleHiscoresUnavailable(HiscoresUnavailableException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_GATEWAY)
+                .body(new ApiError(HttpStatus.BAD_GATEWAY.value(), "Bad Gateway", ex.getMessage()));
     }
 }

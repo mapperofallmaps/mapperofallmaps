@@ -15,5 +15,15 @@ app:
       agent-updates: ${AGENT_UPDATES_TOPIC:agent-updates}
       interaction-updates: ${INTERACTION_UPDATES_TOPIC:interaction-updates}
 
+  osrs:
+    tracked-player: ${OSRS_TRACKED_PLAYER:shibalsekk}
+    hiscores-base-url: ${OSRS_HISCORES_BASE_URL:https://secure.runescape.com/m=hiscore_oldschool/index_lite.ws?player=}
+    active-window: ${OSRS_ACTIVE_WINDOW:PT10M}
+    history-size: ${OSRS_HISTORY_SIZE:50}
+    poll-enabled: ${OSRS_POLL_ENABLED:true}
+    poll-interval-ms: ${OSRS_POLL_INTERVAL_MS:60000}
+    poll-initial-delay-ms: ${OSRS_POLL_INITIAL_DELAY_MS:5000}
+    request-timeout: ${OSRS_REQUEST_TIMEOUT:PT10S}
+
 server:
   port: 8080
